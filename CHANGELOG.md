@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ---
 
+## [Unreleased]
+
+### Fixed
+
+- **Natural calculus `IE`**: with an implication as the antecedent (`[A => B, (A => B) => C]`), `implicationElimination()` derived `B`, the consequent of the antecedent, instead of `C`. It now picks the implication whose antecedent matches the other premise, as the Hilbert rule does. (#60)
+
 ## [1.10.0] - 2026-11-28
 
 ### Added
