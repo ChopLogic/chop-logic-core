@@ -71,7 +71,7 @@ function buildDerivedSteps({
 	const derivedFormulas = getRuleFunction(rule)(formulas);
 
 	return derivedFormulas.map((formula, idx) => ({
-		index: index + idx + 1,
+		index: index + idx,
 		level,
 		step: Step.Derivation,
 		formula,
