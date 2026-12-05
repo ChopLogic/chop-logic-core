@@ -1,6 +1,9 @@
 import { Operator } from "../../../enums";
 import type { PropFormula } from "../../../models";
-import { isImplicationEliminationApplicable } from "../../validators";
+import {
+	arePropFormulasStructurallyEqual,
+	isImplicationEliminationApplicable,
+} from "../../validators";
 
 /**
  * Applies the rule of Implication Elimination.
@@ -19,9 +22,12 @@ export function implicationElimination(formulas: PropFormula[]): [PropFormula] {
 		);
 	}
 
-	const implicationFormula = formulas.find(
-		(f) => f.operator === Operator.Implies,
-	);
+	const [first, second] = formulas;
+	const implicationFormula =
+		first.operator === Operator.Implies &&
+		arePropFormulasStructurallyEqual([first.values[0] as PropFormula, second])
+			? first
+			: second;
 
-	return [implicationFormula?.values[1] as PropFormula];
+	return [implicationFormula.values[1] as PropFormula];
 }
