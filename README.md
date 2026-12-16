@@ -61,6 +61,27 @@ The following npm scripts are available for development and maintenance:
 - **`release:version`** – Bumps the version (`patch`, `minor`, or `major`), commits the change, creates a Git tag, and pushes to `main`. Usage:
   `npm run release:version patch`
 
+### Release and publication
+
+Releases and actual publication are performed by the maintainer. Run the version command only from a clean,
+up-to-date local `main` branch:
+
+```sh
+npm run release:version patch
+```
+
+The shared tool in [`ChopLogic/chop-logic-ci-cd`](https://github.com/ChopLogic/chop-logic-ci-cd) rejects dirty
+or stale worktrees, existing tags, and non-`main` branches. It updates `package.json` and `package-lock.json`,
+creates the release commit and annotated `vX.Y.Z` tag, then pushes `main` before the tag. If a push fails,
+inspect the local commit and tag before retrying; never retag a version that may already be available or staged
+on npm.
+
+The tag workflow runs lint, tests, and the build, verifies the built `lib` artifact, and stages the package
+through npm trusted publishing. Staging does not make the package publicly available: the maintainer must review
+the stage and approve it with npm 2FA. Reject an incorrect stage with npm 2FA, then intentionally prepare a new
+version. The reusable workflow and shared tooling pins are updated deliberately in the repository when their
+reviewed commits change.
+
 ## 🔧 Usage
 
 ### Creating and Evaluating Formulas
