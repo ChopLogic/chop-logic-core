@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - **Natural calculus `IE`**: with an implication as the antecedent (`[A => B, (A => B) => C]`), `implicationElimination()` derived `B`, the consequent of the antecedent, instead of `C`. It now picks the implication whose antecedent matches the other premise, as the Hilbert rule does. (#60)
+- **Natural calculus step indices**: derived steps (and the step that closes a sub-proof) were numbered one past their position, so a proof's indices skipped and then repeated (`[1, 2, 4, 5, 5]`) and `getStep(step.index)` returned the wrong step. They are now numbered by position, as in the Hilbert calculus. (#62)
 
 ## [1.10.0] - 2026-11-28
 

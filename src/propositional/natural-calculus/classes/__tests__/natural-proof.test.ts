@@ -997,4 +997,32 @@ describe("NaturalProof", () => {
 			expect(proof.isComplete()).toBe(true);
 		});
 	});
+
+	describe("step indices", () => {
+		it("should number derived steps by their position in the proof", () => {
+			const proof = new NaturalProof(conjunctionAB);
+			proof.addPremise(A);
+			proof.addPremise(B);
+			const [derived] = proof.addDerivedStep({
+				formulas: [A, B],
+				rule: NaturalCalculusRule.CI,
+				derivedFrom: [1, 2],
+			});
+			proof.addPremise(C);
+
+			expect(proof.getSteps().map((step) => step.index)).toEqual([
+				1, 2, 3, 4, 5,
+			]);
+			expect(proof.getStep(derived.index)).toStrictEqual(derived);
+		});
+
+		it("should number the step that closes a sub-proof by its position", () => {
+			const proof = new NaturalProof(implicationAB);
+			proof.addAssumption(A);
+			const closed = proof.closeSubProof();
+
+			expect(proof.getSteps().map((step) => step.index)).toEqual([1, 2]);
+			expect(proof.getStep(closed.index)).toStrictEqual(closed);
+		});
+	});
 });
