@@ -40,7 +40,7 @@ describe("generateNaturalProofSteps", () => {
 
 	it("should generate derived step(s) from conjunction introduction", () => {
 		const steps = generateNaturalProofSteps<Step.Derivation>({
-			index: 2,
+			index: 3,
 			level: 1,
 			assumptionIndex: 1,
 			step: Step.Derivation,
@@ -59,6 +59,7 @@ describe("generateNaturalProofSteps", () => {
 			derivedFrom: [1, 2],
 			comment: "CI: 1, 2",
 		});
+		expect(steps[1].index).toBe(4);
 	});
 
 	it("should support conjunction elimination rule", () => {
@@ -103,7 +104,7 @@ describe("generateNaturalProofSteps", () => {
 
 		expect(steps).toHaveLength(1);
 		expect(steps[0].comment).toBe("IE: 2, 3");
-		expect(steps[0].index).toBe(6);
+		expect(steps[0].index).toBe(5);
 		expect(steps[0].stringView).toBe("Q");
 		expect(steps[0].step).toBe(Step.Derivation);
 	});
